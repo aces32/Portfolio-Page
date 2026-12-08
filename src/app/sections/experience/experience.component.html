@@ -1,0 +1,42 @@
+<div class="section__head">
+  <p class="section__kicker">// git log --career</p>
+  <h2>Experience</h2>
+  <p class="section__sub">{{ roles.length }} teams across {{ industries }} industries. Filter by domain:</p>
+  <div class="filters" role="toolbar" aria-label="Filter experience by domain">
+    @for (f of filters; track f) {
+      <button class="filter" type="button" [attr.aria-pressed]="filter() === f" (click)="filter.set(f)">{{ label(f) }}</button>
+    }
+  </div>
+</div>
+
+<ol class="log">
+  @for (r of visible(); track r.hash) {
+    <li class="commit" [class.commit--current]="r.current" appReveal>
+      <span class="node" aria-hidden="true"></span>
+      <div class="card">
+        <button class="head" type="button" [attr.aria-expanded]="isOpen(r.hash)" [attr.aria-controls]="'role-' + r.hash" (click)="toggle(r.hash)">
+          <div>
+            <div class="meta">
+              <span class="hash">{{ r.hash }}</span>
+              @if (r.current) { <span class="tag">(HEAD → main)</span> }
+              <span>{{ domains[r.domain] }}</span><span>{{ r.place }}</span>
+            </div>
+            <h3 class="title">{{ r.company }} <span>· {{ r.role }}</span></h3>
+            <p class="summary">{{ r.summary }}</p>
+          </div>
+          <div class="date">{{ r.date }}<br /><span class="chev" aria-hidden="true">▸</span></div>
+        </button>
+        <div class="body" [id]="'role-' + r.hash" [hidden]="!isOpen(r.hash)">
+            <ul class="bullets">
+              @for (b of r.parts; track $index) {
+                <li>@for (p of b; track $index) {@if (p.num) {<span class="num">{{ p.text }}</span>} @else {<span>{{ p.text }}</span>}}</li>
+              }
+            </ul>
+            <ul class="chips">
+              @for (t of r.tech; track t) { <li class="chip">{{ t }}</li> }
+            </ul>
+        </div>
+      </div>
+    </li>
+  }
+</ol>

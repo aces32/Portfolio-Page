@@ -1,0 +1,46 @@
+<div class="copy">
+  <p class="section__kicker">// contact</p>
+  <h2>Have a .NET system that has to be reliable?</h2>
+  <p>Whether it's a role, a project or a payments problem you're stuck on, I'd like to hear about it.</p>
+  <ul class="links">
+    <li><a [href]="'mailto:' + profile.email"><span class="k">email</span><span class="v">{{ profile.email }}</span></a></li>
+    <li><a [href]="profile.linkedin" target="_blank" rel="noopener"><span class="k">linkedin</span><span class="v">View my LinkedIn ↗</span></a></li>
+    <li><a [href]="profile.cv" target="_blank" rel="noopener"><span class="k">cv</span><span class="v">View my CV ↗</span></a></li>
+  </ul>
+</div>
+
+<form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="row">
+    <label for="f-name">Your name</label>
+    <input id="f-name" formControlName="name" type="text" autocomplete="name" [attr.aria-invalid]="invalid('name')" aria-describedby="f-name-err" />
+    @if (invalid('name')) { <span class="err" id="f-name-err">Please tell me your name.</span> }
+  </div>
+  <div class="row">
+    <label for="f-reason">I'm getting in touch about</label>
+    <select id="f-reason" formControlName="reason">
+      @for (r of reasons; track r) { <option [value]="r">{{ r }}</option> }
+    </select>
+  </div>
+  <div class="row">
+    <label for="f-msg">Message</label>
+    <textarea
+      id="f-msg"
+      formControlName="message"
+      rows="6"
+      placeholder="Tell me about the role, team or project, and how you think I can help. Include a timeline if you have one."
+      [attr.aria-invalid]="invalid('message')"
+      aria-describedby="f-msg-err"
+    ></textarea>
+    @if (invalid('message')) { <span class="err" id="f-msg-err">Please add a short message.</span> }
+  </div>
+  <button class="btn btn--primary full" type="submit">Open in my email app →</button>
+  <p class="note">
+    This opens your email app with your message ready to send. Nothing is stored on this site.
+  </p>
+  @if (opened()) {
+    <p class="note hint" role="status">
+      Email app didn't open? Write to <strong>{{ profile.email }}</strong>
+      <button class="copy-btn" type="button" (click)="copyEmail()">{{ copied() ? 'Copied ✓' : 'Copy address' }}</button>
+    </p>
+  }
+</form>

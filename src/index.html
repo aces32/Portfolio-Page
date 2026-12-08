@@ -2,10 +2,106 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>MyPortfolioPage</title>
+  <title>Sulaimon Buari — Software Developer | .NET, C#, TypeScript, Azure</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Title, description, canonical and og:/twitter: title, description and url are updated per route by SeoTitleStrategy. -->
+  <meta name="description" content="Sulaimon Buari is a Munich-based Software Developer with 9+ years of C#, .NET, TypeScript and Azure experience across banking, payments, insurance, media and life-science manufacturing.">
+  <meta name="author" content="Sulaimon Buari">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://sulaimonbuari.netlify.app/">
+
+  <!-- Open Graph (LinkedIn, WhatsApp, Slack, Facebook previews) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Sulaimon Buari">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://sulaimonbuari.netlify.app/">
+  <meta property="og:title" content="Sulaimon Buari — Software Developer | .NET, C#, TypeScript, Azure">
+  <meta property="og:description" content="Sulaimon Buari is a Munich-based Software Developer with 9+ years of C#, .NET, TypeScript and Azure experience across banking, payments, insurance, media and life-science manufacturing.">
+  <meta property="og:image" content="https://sulaimonbuari.netlify.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sulaimon Buari — Software Developer. .NET · C# · TypeScript · Azure. Munich, Germany.">
+  <meta property="profile:first_name" content="Sulaimon">
+  <meta property="profile:last_name" content="Buari">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sulaimon Buari — Software Developer | .NET, C#, TypeScript, Azure">
+  <meta name="twitter:description" content="Sulaimon Buari is a Munich-based Software Developer with 9+ years of C#, .NET, TypeScript and Azure experience across banking, payments, insurance, media and life-science manufacturing.">
+  <meta name="twitter:image" content="https://sulaimonbuari.netlify.app/og-image.png">
+  <meta name="twitter:image:alt" content="Sulaimon Buari — Software Developer. .NET · C# · TypeScript · Azure. Munich, Germany.">
+
+  <!-- Icons and app metadata -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#f6f4fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0c15" media="(prefers-color-scheme: dark)">
+
+  <!-- Structured data: tells search engines who this page is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://sulaimonbuari.netlify.app/#person",
+        "name": "Sulaimon Buari",
+        "jobTitle": "Software Developer",
+        "description": "Software Developer with 9+ years of experience building backend, frontend and cloud systems with .NET, C#, TypeScript and Azure.",
+        "url": "https://sulaimonbuari.netlify.app/",
+        "image": "https://sulaimonbuari.netlify.app/assets/workspace.jpg",
+        "email": "mailto:buarisulaimon@gmail.com",
+        "sameAs": ["https://www.linkedin.com/in/buari-sulaimon-9907ba136"],
+        "address": { "@type": "PostalAddress", "addressLocality": "Munich", "addressCountry": "DE" },
+        "worksFor": { "@type": "Organization", "name": "ATS Life Sciences Systems" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Lagos State University" },
+          { "@type": "CollegeOrUniversity", "name": "South America University" }
+        ],
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Microsoft Certified: Azure Developer Associate (AZ-204)",
+          "credentialCategory": "certification",
+          "recognizedBy": { "@type": "Organization", "name": "Microsoft" }
+        },
+        "knowsLanguage": ["English", "German"],
+        "knowsAbout": ["C#", ".NET", ".NET Core", "TypeScript", "Angular", "Microsoft Azure", "Azure DevOps", "SQL Server", "MongoDB", "Elasticsearch", "Microservices", "Payments", "ISO 20022", "CI/CD", "Docker", "Kubernetes", "Terraform"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://sulaimonbuari.netlify.app/#website",
+        "url": "https://sulaimonbuari.netlify.app/",
+        "name": "Sulaimon Buari",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://sulaimonbuari.netlify.app/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://sulaimonbuari.netlify.app/#profile",
+        "url": "https://sulaimonbuari.netlify.app/",
+        "name": "Sulaimon Buari — Software Developer",
+        "isPartOf": { "@id": "https://sulaimonbuari.netlify.app/#website" },
+        "mainEntity": { "@id": "https://sulaimonbuari.netlify.app/#person" }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    // Set the theme before Angular boots so there's no flash of the wrong theme.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

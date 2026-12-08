@@ -1,0 +1,37 @@
+@if (palette.isOpen()) {
+  <button class="backdrop" type="button" aria-label="Close command palette" tabindex="-1" (click)="close()"></button>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input
+      #search
+      class="search"
+      type="text"
+      role="combobox"
+      placeholder="Type a section or action…"
+      autocomplete="off"
+      aria-label="Search sections and actions"
+      aria-expanded="true"
+      aria-controls="palette-list"
+      [attr.aria-activedescendant]="activeId()"
+      [value]="query()"
+      (input)="setQuery(search.value)"
+    />
+    <ul class="list" id="palette-list" role="listbox" aria-label="Results">
+      @for (c of results(); track c.id; let i = $index) {
+        <li
+          role="option"
+          tabindex="-1"
+          [id]="'cmd-' + c.id"
+          [attr.aria-selected]="i === selected()"
+          (click)="run(c)"
+          (keydown.enter)="run(c)"
+          (mousemove)="selected.set(i)"
+        >
+          <span>{{ c.label }}</span><span class="hint">{{ c.hint }}</span>
+        </li>
+      } @empty {
+        <li class="empty" role="presentation">No matches</li>
+      }
+    </ul>
+    <p class="keys"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p>
+  </div>
+}

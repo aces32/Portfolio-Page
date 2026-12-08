@@ -1,0 +1,24 @@
+<header class="bar">
+  <div class="bar__inner">
+    <a routerLink="/" class="back"><span aria-hidden="true">←</span> Back to site</a>
+    <span class="title"><span class="dim">~/</span>Sulaimon-Buari-CV.pdf</span>
+    <div class="actions">
+      <a class="btn btn--ghost small" [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn--primary small" [href]="profile.cvPdf" [attr.download]="profile.cvFileName">Download PDF ↓</a>
+    </div>
+  </div>
+</header>
+
+<main class="viewer">
+  <h1 class="sr-only">Sulaimon Buari — CV (Software Developer, .NET · C# · TypeScript · Azure)</h1>
+  @if (state() === 'loading') {
+    <p class="status" role="status"><span class="spinner" aria-hidden="true"></span> Loading CV…</p>
+  }
+  @if (state() === 'error') {
+    <div class="status" role="alert">
+      <p>The CV preview couldn't load in this browser.</p>
+      <a class="btn btn--primary" [href]="profile.cvPdf" [attr.download]="profile.cvFileName">Download the PDF instead</a>
+    </div>
+  }
+  <div #pages class="pages" [class.is-ready]="state() === 'ready'"></div>
+</main>

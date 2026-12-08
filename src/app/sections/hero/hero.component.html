@@ -1,0 +1,23 @@
+<div class="hero__copy">
+  <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> {{ profile.title }} · {{ profile.location }}</p>
+  <h1 class="hero__title">
+    I build software that
+    <span class="nowrap" aria-hidden="true">moves <span class="rotator"><span class="rotator__word" [class.is-out]="swapping()">{{ word() }}</span></span>.</span>
+    <span class="sr-only">moves money, media and machines.</span>
+  </h1>
+  <p class="hero__lede">
+    Nine years of C# and .NET across banking, insurance, live streaming and life-science manufacturing.
+    I built payment and lending platforms in Lagos that handle over <strong>1 million transactions a day</strong>.
+    Today I build industrial software for life-science manufacturing in Munich.
+  </p>
+  <div class="hero__cta">
+    <a class="btn btn--primary" href="#contact">Contact me</a>
+    <a class="btn btn--ghost" href="#work">See selected work <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="hero__badges" aria-label="Highlights">
+    <li><span class="dot dot--az"></span>Microsoft Certified · AZ-204</li>
+    <li><span class="dot"></span>{{ profile.residence }}</li>
+    <li><span class="dot dot--warm"></span>{{ profile.languages }}</li>
+  </ul>
+</div>
+<app-code-window />

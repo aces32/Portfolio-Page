@@ -1,0 +1,23 @@
+:host { display: block; min-height: 100vh; }
+.bar {
+  position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px);
+}
+.bar__inner { width: min(1160px, 100% - 32px); margin-inline: auto; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.back { text-decoration: none; font-weight: 600; color: var(--text); white-space: nowrap; }
+.back:hover { color: var(--primary); }
+.title { font: 500 0.85rem var(--font-mono); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.actions { display: flex; gap: 8px; }
+.small { padding: 9px 14px; font-size: 0.88rem; }
+.viewer { width: min(900px, 100% - 32px); margin: 32px auto 64px; }
+.pages { display: grid; gap: 20px; justify-items: center; opacity: 0; transition: opacity 0.3s; }
+.pages.is-ready { opacity: 1; }
+.pages ::ng-deep canvas { display: block; max-width: 100%; height: auto; background: #fff; border-radius: 6px; box-shadow: var(--shadow); }
+.status { display: grid; justify-items: center; gap: 14px; text-align: center; color: var(--muted); padding: 80px 0; }
+.status p { margin: 0; }
+.spinner { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--primary); animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 680px) {
+  .title, .actions .btn--ghost { display: none; }
+  .viewer { margin-top: 16px; }
+}

@@ -1,0 +1,20 @@
+<figure class="ide" aria-label="A C# code sample describing Sulaimon">
+  <div class="ide__bar">
+    <span class="ide__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="ide__tab ide__tab--active">Sulaimon.cs</span>
+    <span class="ide__tab">Career.cs</span>
+  </div>
+  <pre class="ide__code"><code>@for (line of lines(); track $index) {<span class="ln">@for (seg of line.segments; track $index) {<span [class]="seg[0] ? 'tk-' + seg[0] : null">{{ seg[1] }}</span>}@if (line.caret) {<span class="caret"></span>}</span>}</code></pre>
+  <div class="ide__term" aria-live="polite" ngPreserveWhitespaces>
+    <div><span class="t-prompt">PS&gt;</span> dotnet run --project Career</div>
+    @if (termLines() > 0) {
+      <div><span class="ok">✓</span> <span class="hi">1,000,000+</span> transactions a day <span class="mute">· GTBank</span></div>
+    }
+    @if (termLines() > 1) {
+      <div><span class="ok">✓</span> <span class="hi">10,000+</span> corporate clients <span class="mute">· GAPS</span></div>
+    }
+    @if (termLines() > 2) {
+      <div><span class="ok">Build succeeded.</span> 0 Warning(s) · 0 Error(s)</div>
+    }
+  </div>
+</figure>

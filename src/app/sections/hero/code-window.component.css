@@ -1,0 +1,42 @@
+:host { display: block; min-width: 0; }
+.ide {
+  margin: 0; background: var(--code-bg); color: var(--code-text); border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--line) 60%, #000);
+  box-shadow: var(--shadow), 0 40px 80px -40px rgba(81, 43, 212, 0.55);
+  overflow: hidden; transform: perspective(1400px) rotateY(-4deg) rotateX(2deg); transition: transform 0.5s;
+}
+.ide:hover { transform: none; }
+.ide__bar {
+  display: flex; align-items: center; gap: 4px; padding: 10px 14px 0; background: #1b1726;
+  border-bottom: 1px solid #2a2538; font: 500 0.78rem var(--font-mono);
+}
+.ide__dots { display: flex; gap: 6px; margin-right: 12px; padding-bottom: 10px; }
+.ide__dots i { width: 11px; height: 11px; border-radius: 50%; }
+.ide__dots i:nth-child(1) { background: #ff6b6b; }
+.ide__dots i:nth-child(2) { background: #ffc94d; }
+.ide__dots i:nth-child(3) { background: #4ad295; }
+.ide__tab { padding: 8px 14px; color: #8a83a0; border-radius: 8px 8px 0 0; }
+.ide__tab--active { background: var(--code-bg); color: #e8e4f3; box-shadow: inset 0 2px 0 #9b7dff; }
+.ide__code {
+  margin: 0; padding: 20px 18px; font: 400 clamp(0.72rem, 0.95vw, 0.84rem) / 1.75 var(--font-mono);
+  min-height: 300px; white-space: pre; overflow-x: auto; counter-reset: ln;
+}
+.ln { display: block; }
+.ln::before {
+  counter-increment: ln; content: counter(ln); display: inline-block; width: 2em; margin-right: 1.2em;
+  text-align: right; color: #4a435c;
+}
+.caret { display: inline-block; width: 0.55em; height: 1.15em; vertical-align: -0.2em; background: #9b7dff; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.tk-kw { color: #c792ea; } .tk-type { color: #4fd6be; } .tk-str { color: #ffcb6b; }
+.tk-com { color: #6b6483; font-style: italic; } .tk-fn { color: #82aaff; } .tk-prop { color: #ffb547; }
+.ide__term {
+  border-top: 1px solid #2a2538; background: #0f0d16; padding: 12px 22px 14px;
+  font: 400 0.8rem/1.7 var(--font-mono); color: #a29cb6; min-height: 92px;
+}
+.t-prompt, .ok { color: #4ad295; }
+.hi { color: #e8e4f3; }
+.mute { color: #6b6483; }
+
+@media (max-width: 1000px) { .ide { transform: none; } }
+@media (max-width: 680px) { .ide__code { font-size: 0.74rem; min-height: 0; padding: 16px 12px; } }

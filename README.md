@@ -1,27 +1,32 @@
-# MyPortfolioPage
+# Sulaimon Buari — Portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.3.7.
+Personal portfolio built with Angular 22: standalone components, signals, OnPush, zoneless change detection,
+and static prerendering (SSG) with client hydration.
 
-## Development server
+## Run locally
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+```powershell
+npm install
+npm start
+```
 
-## Code scaffolding
+Open http://localhost:4200.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Check and build
 
-## Build
+```powershell
+npm run lint     # angular-eslint (TypeScript, template and accessibility rules)
+npm run build    # production build; prerenders / and /cv to static HTML
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+## Update content
 
-## Running unit tests
+- Text, roles, metrics, skills and links: `src/app/data/portfolio.data.ts` (keep numbers exactly as in the CV).
+- CV: replace `public/assets/Sulaimon-Buari-CV.pdf` (keep the file name). It's shown at `/cv`.
+- Page titles and descriptions: `src/app/app.routes.ts`. Structured data and social tags: `src/index.html`.
+- When pages change, update `<lastmod>` in `public/sitemap.xml`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Deploy
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+Netlify builds with `npm run build` and publishes `dist/portfolio/browser` (see `netlify.toml`).
+The contact form opens the visitor's own email app (mailto:), so no form service is needed.
