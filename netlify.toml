@@ -5,6 +5,13 @@
 [build.environment]
   NODE_VERSION = "24"
 
+# Send the old netlify.app address to the custom domain.
+[[redirects]]
+  from = "https://sulaimonbuari.netlify.app/*"
+  to = "https://sulaimonbuari.dev/:splat"
+  status = 301
+  force = true
+
 # Single-page app: let Angular's router handle paths like /cv.
 [[redirects]]
   from = "/*"

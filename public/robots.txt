@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sulaimonbuari.netlify.app/sitemap.xml
+Sitemap: https://sulaimonbuari.dev/sitemap.xml

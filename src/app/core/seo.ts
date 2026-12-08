@@ -2,7 +2,7 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
-export const SITE_URL = 'https://sulaimonbuari.netlify.app';
+export const SITE_URL = 'https://sulaimonbuari.dev';
 export const SITE_NAME = 'Sulaimon Buari';
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
