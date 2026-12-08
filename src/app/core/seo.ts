@@ -9,7 +9,7 @@ export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 /** Per-route SEO data, set on each route's `data`. */
 export interface RouteSeo {
   description: string;
-  /** Path for the canonical URL, e.g. '/' or '/cv'. */
+  /** Path for the canonical URL, e.g. '/' or '/cv/'. */
   path: string;
 }
 

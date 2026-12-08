@@ -20,7 +20,7 @@ export const routes: Routes = [
     title: 'CV — Sulaimon Buari, Software Developer (.NET · C# · Azure)',
     data: {
       seo: {
-        path: '/cv',
+        path: '/cv/', // Netlify serves the prerendered page at /cv/ (with slash)
         description:
           'View or download the CV of Sulaimon Buari, Software Developer in Munich: .NET, C#, TypeScript, Azure, banking and payments platforms, AZ-204 certified.',
       } satisfies RouteSeo,
