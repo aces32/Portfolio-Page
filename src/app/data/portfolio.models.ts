@@ -52,6 +52,7 @@ export interface Profile {
   location: string;
   email: string;
   linkedin: string;
+  calendly: string;
   cv: string;
   cvPdf: string;
   cvFileName: string;

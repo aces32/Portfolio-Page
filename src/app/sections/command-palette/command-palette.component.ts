@@ -33,6 +33,7 @@ export class CommandPaletteComponent {
     { id: 'stack', label: 'Stack', hint: '#stack', run: () => this.scrollTo('stack') },
     { id: 'about', label: 'About', hint: '#about', run: () => this.scrollTo('about') },
     { id: 'contact', label: 'Contact', hint: '#contact', run: () => this.scrollTo('contact') },
+    { id: 'book', label: 'Book an intro call', hint: '↗', run: () => this.openInNewTab(PROFILE.calendly) },
     { id: 'email', label: 'Copy email address', hint: 'clipboard', run: () => this.copyEmail() },
     { id: 'cv', label: 'View CV', hint: '↗', run: () => this.openInNewTab(PROFILE.cv) },
     { id: 'linkedin', label: 'View LinkedIn', hint: '↗', run: () => this.openInNewTab(PROFILE.linkedin) },

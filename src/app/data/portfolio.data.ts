@@ -12,6 +12,7 @@ export const PROFILE: Profile = {
   location: 'Munich, Germany',
   email: 'buarisulaimon@gmail.com',
   linkedin: 'https://www.linkedin.com/in/buari-sulaimon-9907ba136',
+  calendly: 'https://calendly.com/sulaimonbuari/introduction-meeting',
   // Copy of "Sulaimon Buari CVs/Sulaimon Buari CV - Germany.pdf". Replace this file when the CV changes.
   cv: '/cv', // in-site viewer page (renders the PDF so it opens in every browser)
   cvPdf: '/assets/Sulaimon-Buari-CV.pdf',
