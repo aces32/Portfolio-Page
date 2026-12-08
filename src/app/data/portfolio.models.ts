@@ -57,5 +57,4 @@ export interface Profile {
   cvPdf: string;
   cvFileName: string;
   languages: string;
-  residence: string;
 }

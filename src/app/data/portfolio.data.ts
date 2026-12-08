@@ -18,7 +18,6 @@ export const PROFILE: Profile = {
   cvPdf: '/assets/Sulaimon-Buari-CV.pdf',
   cvFileName: 'Sulaimon-Buari-CV.pdf',
   languages: 'English (native) · German (A2)',
-  residence: 'Permanent residence, Germany',
 };
 
 export const METRICS: Metric[] = [
